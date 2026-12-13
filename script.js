@@ -75,12 +75,15 @@ class EnergyDrink {
     height;
 
     hitSound = new Audio("./sounds/se_opencan.mp3");
+    EnergyImage = new Image();
 
     constructor(x, y, w, h) {
         this.x = x;
         this.y = y;
         this.width = w;
         this.height = h;
+
+        this.EnergyImage.src = "./images/EnergyDrink.png";
     }
 
     hit() {
@@ -90,13 +93,14 @@ class EnergyDrink {
     }
 
     draw(ctx) {
-        ctx.fillStyle = "#f039c8";
-        ctx.fillRect(
-            this.x,
-            GROUND_HEIGHT - this.height - this.y,
-            this.width,
-            30,
-        );
+        ctx.drawImage(this.EnergyImage, this.x, GROUND_HEIGHT - this.height - this.y, this.width, this.height,);
+        // ctx.fillStyle = "#f039c8";
+        // ctx.fillRect(
+        //     this.x,
+        //     GROUND_HEIGHT - this.height - this.y,
+        //     this.width,
+        //     30,
+        // );
     }
 }
 
@@ -293,7 +297,7 @@ function tick() {
                 obstacles.push(new Obstacle((1000 + offset), 10, 20, 50));
             }
             if (Math.random() <= energydrinksrate) {
-                energydrinks.push(new EnergyDrink((1005 + offset), 100, 20, 50));
+                energydrinks.push(new EnergyDrink((1005 + offset), 100, 35, 50));
             }
             timer -= BPM;
         }
